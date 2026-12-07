@@ -122,7 +122,9 @@ class AnthropicLabeler:
                 )
             import anthropic
 
-            self._client = anthropic.Anthropic(max_retries=6)
+            # Pin the public endpoint so a stray ANTHROPIC_BASE_URL in the shell is not picked up.
+            base_url = os.environ.get("TALKLENS_API_BASE_URL", "https://api.anthropic.com")
+            self._client = anthropic.Anthropic(base_url=base_url, max_retries=6)
         return self._client
 
     def _params(self, prompt_version: str, user: str) -> dict:
