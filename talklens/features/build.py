@@ -18,7 +18,7 @@ def build(words: pd.DataFrame, utterances: pd.DataFrame | None = None, out_dir: 
         r = utterances[utterances["role"].fillna("") != ""]
         roles = r.drop_duplicates(["corpus", "meeting", "speaker"]).set_index(["corpus", "meeting", "speaker"])["role"].to_dict()
 
-    spk_rows, mtg_rows, int_rows, trans_rows = [], [], [], []
+    spk_rows, mtg_rows, int_rows, trans_rows, fto_rows = [], [], [], [], []
     for (corpus, meeting), w in words.groupby(["corpus", "meeting"], sort=True):
         spurts = timing.talk_spurts(w, params)
         if spurts.empty:
@@ -52,6 +52,9 @@ def build(words: pd.DataFrame, utterances: pd.DataFrame | None = None, out_dir: 
         if len(ints):
             ints = ints.assign(corpus=corpus, meeting=meeting)
             int_rows.append(ints)
+        if len(trn) > 1:
+            fto = trn["start"].to_numpy()[1:] - trn["end"].to_numpy()[:-1]
+            fto_rows.append(pd.DataFrame({"corpus": corpus, "meeting": meeting, "fto_s": fto.round(3)}))
         tm = timing.transition_matrix(trn).stack().rename("count").reset_index()
         trans_rows.append(tm.assign(corpus=corpus, meeting=meeting))
 
@@ -60,6 +63,7 @@ def build(words: pd.DataFrame, utterances: pd.DataFrame | None = None, out_dir: 
         "meetings": pd.DataFrame(mtg_rows),
         "interruptions": pd.concat(int_rows, ignore_index=True) if int_rows else pd.DataFrame(),
         "transitions": pd.concat(trans_rows, ignore_index=True),
+        "floor_transfer_offsets": pd.concat(fto_rows, ignore_index=True),
     }
     for name, df in tables.items():
         df.to_csv(out_dir / f"{name}.csv", index=False)
