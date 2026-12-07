@@ -158,7 +158,9 @@ def interruptions(spurts: pd.DataFrame, params: TimingParams = DEFAULT) -> pd.Da
                 bool(ends[i] < b_end),
                 min(ends[i], b_end) - b_start,
             ))
-    return pd.DataFrame(rows, columns=cols)
+    out = pd.DataFrame(rows, columns=cols)
+    out["successful"] = out["successful"].astype(bool)
+    return out
 
 
 def turns(spurts: pd.DataFrame) -> pd.DataFrame:

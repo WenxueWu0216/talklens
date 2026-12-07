@@ -29,7 +29,7 @@ def build(words: pd.DataFrame, utterances: pd.DataFrame | None = None, out_dir: 
         trn = timing.turns(spurts)
 
         made = ints.groupby("interrupter").size()
-        made_ok = ints[ints.successful].groupby("interrupter").size()
+        made_ok = ints[ints["successful"].astype(bool)].groupby("interrupter").size()
         received = ints.groupby("interrupted").size()
         stats["corpus"], stats["meeting"] = corpus, meeting
         stats["role"] = [roles.get((corpus, meeting, s), "") for s in stats["speaker"]]
