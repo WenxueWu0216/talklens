@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Corpora and derived data (re-create with scripts/download_data.sh)
+data/raw/
+data/processed/
+
+# Offline/mock pipeline output
+results_mock/
+cache/mock/
+
+# Local tooling
+.claude/
+.DS_Store
+.idea/
+.vscode/

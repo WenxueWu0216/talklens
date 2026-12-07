@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "talklens"
+version = "0.1.0"
+description = "Conversation analytics for meetings: timing-based participation measures and an evaluated LLM labeler for agreement, disagreement and decisions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Wenxue Wu"}]
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "statsmodels>=0.14",
+  "scikit-learn>=1.4",
+  "plotly>=5.20",
+  "pyarrow>=15",
+  "anthropic>=0.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["talklens*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
