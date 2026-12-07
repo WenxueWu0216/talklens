@@ -26,3 +26,7 @@ cache/mock/
 .DS_Store
 .idea/
 .vscode/
+
+# Large per-event tables; regenerate with `python -m talklens features`
+results/features/interruptions.csv
+results/features/floor_transfer_offsets.csv
